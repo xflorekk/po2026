@@ -1,0 +1,212 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane prefHeight="813.0" prefWidth="1000.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1">
+    <!-- Lewa strona: zwijane panele ze statusem i akcjami -->
+    <left>
+        <ScrollPane fitToWidth="true" hbarPolicy="NEVER">
+            <content>
+                <VBox prefWidth="230.0">
+                    <children>
+                        <!-- Panel: Samochód -->
+                        <TitledPane animated="false" text="Car">
+                            <content>
+                                <VBox spacing="6.0">
+                                    <children>
+                                        <HBox alignment="CENTER_LEFT" spacing="5.0">
+                                            <children>
+                                                <Label text="Model" />
+                                                <TextField fx:id="modelTextField" prefWidth="110.0" />
+                                            </children>
+                                        </HBox>
+                                        <HBox alignment="CENTER_LEFT" spacing="5.0">
+                                            <children>
+                                                <Label text="Registration number" />
+                                                <TextField fx:id="registrationTextField" prefWidth="80.0" />
+                                            </children>
+                                        </HBox>
+                                        <HBox alignment="CENTER_LEFT" spacing="5.0">
+                                            <children>
+                                                <Label text="Weight" />
+                                                <TextField fx:id="carWeightTextField" prefWidth="110.0" />
+                                            </children>
+                                        </HBox>
+                                        <HBox alignment="CENTER_LEFT" spacing="5.0">
+                                            <children>
+                                                <Label text="Speed" />
+                                                <TextField fx:id="speedTextField" prefWidth="100.0" />
+                                            </children>
+                                        </HBox>
+                                        <HBox spacing="5.0">
+                                            <children>
+                                                <Button fx:id="startButton" mnemonicParsing="false" text="Turn on" />
+                                                <Button fx:id="stopButton" mnemonicParsing="false" text="Turn off" />
+                                            </children>
+                                        </HBox>
+                                    </children>
+                                </VBox>
+                            </content>
+                        </TitledPane>
+
+                        <!-- Panel: Skrzynia Biegów -->
+                        <TitledPane animated="false" text="Transmission">
+                            <content>
+                                <VBox spacing="6.0">
+                                    <children>
+                                        <HBox alignment="CENTER_LEFT" spacing="5.0">
+                                            <children>
+                                                <Label text="Name" />
+                                                <TextField fx:id="gearboxNameTextField" prefWidth="110.0" />
+                                            </children>
+                                        </HBox>
+                                        <HBox alignment="CENTER_LEFT" spacing="5.0">
+                                            <children>
+                                                <Label text="Price" />
+                                                <TextField fx:id="gearboxPriceTextField" prefWidth="110.0" />
+                                            </children>
+                                        </HBox>
+                                        <HBox alignment="CENTER_LEFT" spacing="5.0">
+                                            <children>
+                                                <Label text="Weight" />
+                                                <TextField fx:id="gearboxWeightTextField" prefWidth="110.0" />
+                                            </children>
+                                        </HBox>
+                                        <HBox alignment="CENTER_LEFT" spacing="5.0">
+                                            <children>
+                                                <Label text="Gear" />
+                                                <TextField fx:id="gearTextField" prefWidth="110.0" />
+                                            </children>
+                                        </HBox>
+                                        <HBox spacing="5.0">
+                                            <children>
+                                                <Button fx:id="gearUpButton" mnemonicParsing="false" text="Gear up" />
+                                                <Button fx:id="gearDownButton" mnemonicParsing="false" text="Gear down" />
+                                            </children>
+                                        </HBox>
+                                    </children>
+                                </VBox>
+                            </content>
+                        </TitledPane>
+
+                        <!-- Panel: Silnik -->
+                        <TitledPane animated="false" text="Engine">
+                            <content>
+                                <VBox spacing="6.0">
+                                    <children>
+                                        <HBox alignment="CENTER_LEFT" spacing="5.0">
+                                            <children>
+                                                <Label text="Name" />
+                                                <TextField fx:id="engineNameTextField" prefWidth="110.0" />
+                                            </children>
+                                        </HBox>
+                                        <HBox alignment="CENTER_LEFT" spacing="5.0">
+                                            <children>
+                                                <Label text="Price" />
+                                                <TextField fx:id="enginePriceTextField" prefWidth="110.0" />
+                                            </children>
+                                        </HBox>
+                                        <HBox alignment="CENTER_LEFT" spacing="5.0">
+                                            <children>
+                                                <Label text="Weight" />
+                                                <TextField fx:id="engineWeightTextField" prefWidth="110.0" />
+                                            </children>
+                                        </HBox>
+                                        <HBox alignment="CENTER_LEFT" spacing="5.0">
+                                            <children>
+                                                <Label text="Revolutions" />
+                                                <TextField fx:id="rpmTextField" prefWidth="110.0" />
+                                            </children>
+                                        </HBox>
+                                        <HBox spacing="5.0">
+                                            <children>
+                                                <Button fx:id="throttleUpButton" mnemonicParsing="false" text="Step on the gas" />
+                                                <Button fx:id="throttleDownButton" mnemonicParsing="false" text="Ease off the gas" />
+                                            </children>
+                                        </HBox>
+                                    </children>
+                                </VBox>
+                            </content>
+                        </TitledPane>
+
+                        <!-- Panel: Sprzęgło -->
+                        <TitledPane animated="false" text="Clutch">
+                            <content>
+                                <VBox spacing="6.0">
+                                    <children>
+                                        <HBox alignment="CENTER_LEFT" spacing="5.0">
+                                            <children>
+                                                <Label text="Name" />
+                                                <TextField fx:id="clutchNameTextField" prefWidth="110.0" />
+                                            </children>
+                                        </HBox>
+                                        <HBox alignment="CENTER_LEFT" spacing="5.0">
+                                            <children>
+                                                <Label text="Price" />
+                                                <TextField fx:id="clutchPriceTextField" prefWidth="110.0" />
+                                            </children>
+                                        </HBox>
+                                        <HBox alignment="CENTER_LEFT" spacing="5.0">
+                                            <children>
+                                                <Label text="Weight" />
+                                                <TextField fx:id="clutchWeightTextField" prefWidth="110.0" />
+                                            </children>
+                                        </HBox>
+                                        <HBox alignment="CENTER_LEFT" spacing="5.0">
+                                            <children>
+                                                <Label text="Condition" />
+                                                <TextField fx:id="clutchStateTextField" prefWidth="110.0" />
+                                            </children>
+                                        </HBox>
+                                        <HBox spacing="5.0">
+                                            <children>
+                                                <Button fx:id="pressClutchButton" mnemonicParsing="false" text="Push" />
+                                                <Button fx:id="releaseClutchButton" mnemonicParsing="false" text="Release" />
+                                            </children>
+                                        </HBox>
+                                    </children>
+                                </VBox>
+                            </content>
+                        </TitledPane>
+                    </children>
+                </VBox>
+            </content>
+        </ScrollPane>
+    </left>
+
+    <!-- Środek: pasek wyboru samochodu oraz zielony obszar mapy -->
+    <center>
+        <VBox style="-fx-background-color: lightgreen;">
+            <children>
+                <!-- Górny pasek z ComboBoxem i przyciskami -->
+                <HBox alignment="CENTER" spacing="8.0">
+                    <padding>
+                        <Insets bottom="10.0" left="10.0" right="10.0" top="8.0" />
+                    </padding>
+                    <children>
+                        <Label text="Car:" />
+                        <ComboBox fx:id="carComboBox" prefWidth="160.0" />
+                        <Button fx:id="addCarButton" mnemonicParsing="false" text="Add new" />
+                        <Button fx:id="removeCarButton" mnemonicParsing="false" text="Delete" />
+                    </children>
+                </HBox>
+
+                <!-- Obszar mapy rozciągający się na całą dostępną przestrzeń -->
+                <Pane fx:id="mapPane" VBox.vgrow="ALWAYS">
+                    <children>
+                        <Label layoutX="14.0" layoutY="6.0" text="Mapa" />
+                        <ImageView fx:id="carImageView" fitHeight="28.0" fitWidth="40.0" layoutX="14.0" layoutY="32.0" pickOnBounds="true" preserveRatio="true">
+                            <image>
+                                <Image url="@/images/car.jpg" />
+                            </image>
+                        </ImageView>
+                        <Label fx:id="carNameLabel" layoutX="14.0" layoutY="65.0" text="Car" />
+                    </children>
+                </Pane>
+            </children>
+        </VBox>
+    </center>
+</BorderPane>
