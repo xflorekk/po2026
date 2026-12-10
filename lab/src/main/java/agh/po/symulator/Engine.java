@@ -1,19 +1,32 @@
 package agh.po.symulator;
 
-public class Engine extends Component{
+public class Engine extends Component {
     private Integer revolutions;
     private Integer revolutionsStep;
     private Integer revolutionsMax;
 
-    public void revolutionsStepUp(){
-        if (revolutions>=1000 && revolutions<revolutionsMax-revolutionsStep){
-            revolutions+=revolutionsStep;
-            if (revolutions>revolutionsMax-revolutionsStep) {
-                revolutions = revolutionsMax;
-            }
+    public Engine() {
+        this.revolutions = 0;
+        this.revolutionsStep = 500;
+        this.revolutionsMax = 6000;
+    }
+
+    public Engine(String producent, String model, double price, double weight, int revolutionsStep, int revolutionsMax) {
+        super(producent, model, price, weight);
+        this.revolutions = 0;
+        this.revolutionsStep = revolutionsStep;
+        this.revolutionsMax = revolutionsMax;
+    }
+
+    public void revolutionsStepUp() {
+        if (revolutions >= 1000 && revolutions < revolutionsMax) {
+            revolutions = Math.min(revolutions + revolutionsStep, revolutionsMax);
         }
-        else {
-            return;
+    }
+
+    public void revolutionsStepDown() {
+        if (revolutions > 1000) {
+            revolutions = Math.max(revolutions - revolutionsStep, 1000);
         }
     }
 
@@ -21,7 +34,11 @@ public class Engine extends Component{
         revolutions = 1000;
     }
 
-    public void engineOff(){
+    public void engineOff() {
         revolutions = 0;
+    }
+
+    public Integer getRevolutions() {
+        return revolutions;
     }
 }

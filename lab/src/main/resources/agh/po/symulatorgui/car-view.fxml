@@ -5,7 +5,12 @@
 <?import javafx.scene.image.*?>
 <?import javafx.scene.layout.*?>
 
-<BorderPane prefHeight="813.0" prefWidth="1000.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1">
+<BorderPane prefHeight="813.0"
+            prefWidth="1000.0"
+            xmlns="http://javafx.com/javafx/17.0.12"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="agh.po.symulatorgui.CarController">
+
     <!-- Lewa strona: zwijane panele ze statusem i akcjami -->
     <left>
         <ScrollPane fitToWidth="true" hbarPolicy="NEVER">
@@ -20,31 +25,31 @@
                                         <HBox alignment="CENTER_LEFT" spacing="5.0">
                                             <children>
                                                 <Label text="Model" />
-                                                <TextField fx:id="modelTextField" prefWidth="110.0" />
+                                                <TextField fx:id="modelTextField" editable="false" prefWidth="110.0" />
                                             </children>
                                         </HBox>
                                         <HBox alignment="CENTER_LEFT" spacing="5.0">
                                             <children>
                                                 <Label text="Registration number" />
-                                                <TextField fx:id="registrationTextField" prefWidth="80.0" />
+                                                <TextField fx:id="registrationTextField" editable="false" prefWidth="80.0" />
                                             </children>
                                         </HBox>
                                         <HBox alignment="CENTER_LEFT" spacing="5.0">
                                             <children>
                                                 <Label text="Weight" />
-                                                <TextField fx:id="carWeightTextField" prefWidth="110.0" />
+                                                <TextField fx:id="carWeightTextField" editable="false" prefWidth="110.0" />
                                             </children>
                                         </HBox>
                                         <HBox alignment="CENTER_LEFT" spacing="5.0">
                                             <children>
                                                 <Label text="Speed" />
-                                                <TextField fx:id="speedTextField" prefWidth="100.0" />
+                                                <TextField fx:id="speedTextField" editable="false" prefWidth="100.0" />
                                             </children>
                                         </HBox>
                                         <HBox spacing="5.0">
                                             <children>
-                                                <Button fx:id="startButton" mnemonicParsing="false" text="Turn on" />
-                                                <Button fx:id="stopButton" mnemonicParsing="false" text="Turn off" />
+                                                <Button fx:id="startButton" mnemonicParsing="false" onAction="#onStartButton" text="Turn on" />
+                                                <Button fx:id="stopButton" mnemonicParsing="false" onAction="#onStopButton" text="Turn off" />
                                             </children>
                                         </HBox>
                                     </children>
@@ -60,31 +65,31 @@
                                         <HBox alignment="CENTER_LEFT" spacing="5.0">
                                             <children>
                                                 <Label text="Name" />
-                                                <TextField fx:id="gearboxNameTextField" prefWidth="110.0" />
+                                                <TextField fx:id="gearboxNameTextField" editable="false" prefWidth="110.0" />
                                             </children>
                                         </HBox>
                                         <HBox alignment="CENTER_LEFT" spacing="5.0">
                                             <children>
                                                 <Label text="Price" />
-                                                <TextField fx:id="gearboxPriceTextField" prefWidth="110.0" />
+                                                <TextField fx:id="gearboxPriceTextField" editable="false" prefWidth="110.0" />
                                             </children>
                                         </HBox>
                                         <HBox alignment="CENTER_LEFT" spacing="5.0">
                                             <children>
                                                 <Label text="Weight" />
-                                                <TextField fx:id="gearboxWeightTextField" prefWidth="110.0" />
+                                                <TextField fx:id="gearboxWeightTextField" editable="false" prefWidth="110.0" />
                                             </children>
                                         </HBox>
                                         <HBox alignment="CENTER_LEFT" spacing="5.0">
                                             <children>
                                                 <Label text="Gear" />
-                                                <TextField fx:id="gearTextField" prefWidth="110.0" />
+                                                <TextField fx:id="gearTextField" editable="false" prefWidth="110.0" />
                                             </children>
                                         </HBox>
                                         <HBox spacing="5.0">
                                             <children>
-                                                <Button fx:id="gearUpButton" mnemonicParsing="false" text="Gear up" />
-                                                <Button fx:id="gearDownButton" mnemonicParsing="false" text="Gear down" />
+                                                <Button fx:id="gearUpButton" mnemonicParsing="false" onAction="#onGearUpButton" text="Gear up" />
+                                                <Button fx:id="gearDownButton" mnemonicParsing="false" onAction="#onGearDownButton" text="Gear down" />
                                             </children>
                                         </HBox>
                                     </children>
@@ -100,31 +105,31 @@
                                         <HBox alignment="CENTER_LEFT" spacing="5.0">
                                             <children>
                                                 <Label text="Name" />
-                                                <TextField fx:id="engineNameTextField" prefWidth="110.0" />
+                                                <TextField fx:id="engineNameTextField" editable="false" prefWidth="110.0" />
                                             </children>
                                         </HBox>
                                         <HBox alignment="CENTER_LEFT" spacing="5.0">
                                             <children>
                                                 <Label text="Price" />
-                                                <TextField fx:id="enginePriceTextField" prefWidth="110.0" />
+                                                <TextField fx:id="enginePriceTextField" editable="false" prefWidth="110.0" />
                                             </children>
                                         </HBox>
                                         <HBox alignment="CENTER_LEFT" spacing="5.0">
                                             <children>
                                                 <Label text="Weight" />
-                                                <TextField fx:id="engineWeightTextField" prefWidth="110.0" />
+                                                <TextField fx:id="engineWeightTextField" editable="false" prefWidth="110.0" />
                                             </children>
                                         </HBox>
                                         <HBox alignment="CENTER_LEFT" spacing="5.0">
                                             <children>
                                                 <Label text="Revolutions" />
-                                                <TextField fx:id="rpmTextField" prefWidth="110.0" />
+                                                <TextField fx:id="rpmTextField" editable="false" prefWidth="110.0" />
                                             </children>
                                         </HBox>
                                         <HBox spacing="5.0">
                                             <children>
-                                                <Button fx:id="throttleUpButton" mnemonicParsing="false" text="Step on the gas" />
-                                                <Button fx:id="throttleDownButton" mnemonicParsing="false" text="Ease off the gas" />
+                                                <Button fx:id="throttleUpButton" mnemonicParsing="false" onAction="#onThrottleUpButton" text="Step on the gas" />
+                                                <Button fx:id="throttleDownButton" mnemonicParsing="false" onAction="#onThrottleDownButton" text="Ease off the gas" />
                                             </children>
                                         </HBox>
                                     </children>
@@ -140,31 +145,31 @@
                                         <HBox alignment="CENTER_LEFT" spacing="5.0">
                                             <children>
                                                 <Label text="Name" />
-                                                <TextField fx:id="clutchNameTextField" prefWidth="110.0" />
+                                                <TextField fx:id="clutchNameTextField" editable="false" prefWidth="110.0" />
                                             </children>
                                         </HBox>
                                         <HBox alignment="CENTER_LEFT" spacing="5.0">
                                             <children>
                                                 <Label text="Price" />
-                                                <TextField fx:id="clutchPriceTextField" prefWidth="110.0" />
+                                                <TextField fx:id="clutchPriceTextField" editable="false" prefWidth="110.0" />
                                             </children>
                                         </HBox>
                                         <HBox alignment="CENTER_LEFT" spacing="5.0">
                                             <children>
                                                 <Label text="Weight" />
-                                                <TextField fx:id="clutchWeightTextField" prefWidth="110.0" />
+                                                <TextField fx:id="clutchWeightTextField" editable="false" prefWidth="110.0" />
                                             </children>
                                         </HBox>
                                         <HBox alignment="CENTER_LEFT" spacing="5.0">
                                             <children>
                                                 <Label text="Condition" />
-                                                <TextField fx:id="clutchStateTextField" prefWidth="110.0" />
+                                                <TextField fx:id="clutchStateTextField" editable="false" prefWidth="110.0" />
                                             </children>
                                         </HBox>
                                         <HBox spacing="5.0">
                                             <children>
-                                                <Button fx:id="pressClutchButton" mnemonicParsing="false" text="Push" />
-                                                <Button fx:id="releaseClutchButton" mnemonicParsing="false" text="Release" />
+                                                <Button fx:id="pressClutchButton" mnemonicParsing="false" onAction="#onPressClutchButton" text="Push" />
+                                                <Button fx:id="releaseClutchButton" mnemonicParsing="false" onAction="#onReleaseClutchButton" text="Release" />
                                             </children>
                                         </HBox>
                                     </children>
@@ -190,20 +195,19 @@
                         <Label text="Car:" />
                         <ComboBox fx:id="carComboBox" prefWidth="160.0" />
                         <Button fx:id="addCarButton" mnemonicParsing="false" text="Add new" />
-                        <Button fx:id="removeCarButton" mnemonicParsing="false" text="Delete" />
+                        <Button fx:id="removeCarButton" mnemonicParsing="false" onAction="#onRemoveCarButton" text="Delete" />
                     </children>
                 </HBox>
 
                 <!-- Obszar mapy rozciągający się na całą dostępną przestrzeń -->
                 <Pane fx:id="mapPane" VBox.vgrow="ALWAYS">
                     <children>
-                        <Label layoutX="14.0" layoutY="6.0" text="Mapa" />
                         <ImageView fx:id="carImageView" fitHeight="28.0" fitWidth="40.0" layoutX="14.0" layoutY="32.0" pickOnBounds="true" preserveRatio="true">
                             <image>
                                 <Image url="@/images/car.jpg" />
                             </image>
                         </ImageView>
-                        <Label fx:id="carNameLabel" layoutX="14.0" layoutY="65.0" text="Car" />
+                        <Label fx:id="carNameLabel" layoutX="14.0" layoutY="65.0" />
                     </children>
                 </Pane>
             </children>
