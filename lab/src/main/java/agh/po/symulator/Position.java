@@ -15,7 +15,7 @@ public class Position {
     }
 
     public Position getPosition() {
-        System.out.print("Position of car: "+x+", "+y+" (x,y).");
+        System.out.print("Position of car: " + x + ", " + y + " (x,y).");
         return this;
     }
 
@@ -27,16 +27,34 @@ public class Position {
         return y;
     }
 
+    public boolean equalsPosition(Position other) {
+        if (other == null) return false;
+        return Math.abs(this.x - other.x) < 1e-2 && Math.abs(this.y - other.y) < 1e-2;
+    }
+
     public void move(double dt, double v, Position target) {
-        double x_distance = Math.pow(target.x-x, 2);
-        double y_distance = Math.pow(target.y-y, 2);
-        double distance = Math.sqrt(x_distance+y_distance);
-        double step = (v/3600)*dt;
-        double new_x = step*(target.x-x)/distance;
-        double new_y = step*(target.y-y)/distance;
-        x = new_x;
-        y = new_y;
-        String out_message = "New x: "+x+", new y: "+y ;
-        System.out.println(out_message);
+        if (target == null || v <= 0) return;
+
+        double dx = target.x - x;
+        double dy = target.y - y;
+        double distance = Math.sqrt(dx * dx + dy * dy);
+
+        if (distance < 1e-2) {
+            x = target.x;
+            y = target.y;
+            return;
+        }
+
+        // Przesunięcie (v w jednostkach na sekundę, aby ruch na mapie był płynny i widoczny)
+        double step = v * dt;
+
+        // Zabezpieczenie przed przeskoczeniem celu
+        if (step >= distance) {
+            x = target.x;
+            y = target.y;
+        } else {
+            x += step * dx / distance;
+            y += step * dy / distance;
+        }
     }
 }

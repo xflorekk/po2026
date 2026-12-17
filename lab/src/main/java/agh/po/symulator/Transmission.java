@@ -20,7 +20,7 @@ public class Transmission extends Component {
 
     public void shiftUp() throws Exception {
         if (!clutch.getClutchState()) {
-            throw new Exception("Nie można zmienić biegu bez wciśniętego sprzęgła!");
+            throw new Exception("Cannot change gear with clutch released!");
         }
         if (gear < gearNumber) {
             gear++;
@@ -29,7 +29,7 @@ public class Transmission extends Component {
 
     public void shiftDown() throws Exception {
         if (!clutch.getClutchState()) {
-            throw new Exception("Nie można zmienić biegu bez wciśniętego sprzęgła!");
+            throw new Exception("Cannot change gear with clutch released!");
         }
         if (gear > -1) {
             gear--;

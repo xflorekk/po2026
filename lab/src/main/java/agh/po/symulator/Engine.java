@@ -41,4 +41,8 @@ public class Engine extends Component {
     public Integer getRevolutions() {
         return revolutions;
     }
+
+    public Integer getRevolutionsMax() {
+        return revolutionsMax;
+    }
 }

@@ -1,20 +1,27 @@
 package agh.po.symulatorgui;
 
 import agh.po.symulator.*;
+import javafx.application.Platform;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Scene;
 import javafx.scene.control.*;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.Pane;
+import javafx.stage.Stage;
 
-public class CarController {
+import java.io.IOException;
+
+public class CarController implements CarListener {
 
     // --- Kontrolki: Samochód ---
     @FXML private TextField modelTextField;
     @FXML private TextField registrationTextField;
     @FXML private TextField carWeightTextField;
     @FXML private TextField speedTextField;
+    @FXML private TextField maxSpeedTextField;
     @FXML private Button startButton;
     @FXML private Button stopButton;
 
@@ -31,6 +38,7 @@ public class CarController {
     @FXML private TextField enginePriceTextField;
     @FXML private TextField engineWeightTextField;
     @FXML private TextField rpmTextField;
+    @FXML private TextField maxRpmTextField;
     @FXML private Button throttleUpButton;
     @FXML private Button throttleDownButton;
 
@@ -55,93 +63,131 @@ public class CarController {
 
     @FXML
     public void initialize() {
-        // Tworzymy przykładowe samochody z Twoich klas
         Clutch c1 = new Clutch("Valeo", "Standard", 350, 6);
         Transmission t1 = new Transmission("Fiat", "4-biegowa", 900, 28, 4, c1);
         Engine e1 = new Engine("Fiat", "650E", 1500, 65, 500, 4500);
-        Car car1 = new Car("Fiat 126p", "KR 12345", 600, e1, t1, new Position(20.0, 40.0));
+        Car car1 = new Car("Fiat 126p", "KR 12345", 600, 105.0, e1, t1, new Position(20.0, 40.0));
 
         Clutch c2 = new Clutch("LuK", "Dwumasowe", 1600, 14);
         Transmission t2 = new Transmission("ZF", "6-biegowa", 4200, 48, 6, c2);
         Engine e2 = new Engine("VW", "2.0 TDI", 8500, 155, 500, 5500);
-        Car car2 = new Car("Audi A4", "KR 67890", 1450, e2, t2, new Position(120.0, 90.0));
+        Car car2 = new Car("Audi A4", "KR 67890", 1450, 220.0, e2, t2, new Position(120.0, 90.0));
 
         cars.addAll(car1, car2);
 
         carComboBox.setItems(cars);
+        carComboBox.setOnAction(event ->
+                setActiveCar(carComboBox.getSelectionModel().getSelectedItem())
+        );
+
         carComboBox.getSelectionModel().selectFirst();
-        activeCar = carComboBox.getSelectionModel().getSelectedItem();
+        setActiveCar(carComboBox.getSelectionModel().getSelectedItem());
 
-        carComboBox.setOnAction(event -> {
-            activeCar = carComboBox.getSelectionModel().getSelectedItem();
-            refresh();
+        mapPane.setOnMouseClicked(event -> {
+            if (activeCar != null) {
+                Position target = new Position(event.getX(), event.getY());
+                activeCar.driveTo(target);
+            }
         });
+    }
 
+    private void setActiveCar(Car newCar) {
+        if (activeCar != null) {
+            activeCar.removeListener(this);
+        }
+        activeCar = newCar;
+        if (activeCar != null) {
+            activeCar.addListener(this);
+        }
         refresh();
+    }
+
+    @Override
+    public void update() {
+        Platform.runLater(this::refresh);
+    }
+
+    @FXML
+    private void onAddCarButton() throws IOException {
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("add-car-view.fxml"));
+        Stage stage = new Stage();
+        stage.setScene(new Scene(loader.load()));
+        stage.setTitle("Add new car");
+
+        AddCarController ctrl = loader.getController();
+        ctrl.setMainController(this);
+        stage.show();
+    }
+
+    public boolean registrationExists(String registration) {
+        for (Car c : cars) {
+            if (c.getRegistrationNumber().equalsIgnoreCase(registration)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public void addCar(Car newCar) {
+        cars.add(newCar);
+        carComboBox.getSelectionModel().select(newCar);
+        setActiveCar(newCar);
     }
 
     @FXML
     private void onStartButton() {
         if (activeCar == null) return;
         activeCar.startCar();
-        refresh();
     }
 
     @FXML
     private void onStopButton() {
         if (activeCar == null) return;
         activeCar.turnOffCar();
-        refresh();
     }
 
     @FXML
     private void onGearUpButton() {
         if (activeCar == null) return;
         try {
-            activeCar.getTransmission().shiftUp();
+            activeCar.gearUp();
         } catch (Exception e) {
             showError(e.getMessage());
         }
-        refresh();
     }
 
     @FXML
     private void onGearDownButton() {
         if (activeCar == null) return;
         try {
-            activeCar.getTransmission().shiftDown();
+            activeCar.gearDown();
         } catch (Exception e) {
             showError(e.getMessage());
         }
-        refresh();
     }
 
     @FXML
     private void onThrottleUpButton() {
         if (activeCar == null) return;
-        activeCar.getEngine().revolutionsStepUp();
-        refresh();
+        activeCar.throttleUp();
     }
 
     @FXML
     private void onThrottleDownButton() {
         if (activeCar == null) return;
-        activeCar.getEngine().revolutionsStepDown();
-        refresh();
+        activeCar.throttleDown();
     }
 
     @FXML
     private void onPressClutchButton() {
         if (activeCar == null) return;
-        activeCar.getTransmission().getClutch().clutchPress();
-        refresh();
+        activeCar.pressClutch();
     }
 
     @FXML
     private void onReleaseClutchButton() {
         if (activeCar == null) return;
-        activeCar.getTransmission().getClutch().clutchRelease();
-        refresh();
+        activeCar.releaseClutch();
     }
 
     @FXML
@@ -149,8 +195,7 @@ public class CarController {
         if (activeCar == null) return;
         cars.remove(activeCar);
         carComboBox.getSelectionModel().selectFirst();
-        activeCar = carComboBox.getSelectionModel().getSelectedItem();
-        refresh();
+        setActiveCar(carComboBox.getSelectionModel().getSelectedItem());
     }
 
     private void refresh() {
@@ -168,6 +213,7 @@ public class CarController {
         registrationTextField.setText(activeCar.getRegistrationNumber());
         carWeightTextField.setText(String.valueOf(activeCar.getTotalWeight()));
         speedTextField.setText(String.format("%.1f", activeCar.getSpeed()));
+        maxSpeedTextField.setText(String.format("%.1f", activeCar.getMaxSpeed()));
 
         // Panel: Transmission
         Transmission t = activeCar.getTransmission();
@@ -178,6 +224,7 @@ public class CarController {
         Engine e = activeCar.getEngine();
         fillComponentFields(e, engineNameTextField, enginePriceTextField, engineWeightTextField);
         rpmTextField.setText(String.valueOf(e.getRevolutions()));
+        maxRpmTextField.setText(String.valueOf(e.getRevolutionsMax()));
 
         // Panel: Clutch
         Clutch c = t.getClutch();
@@ -205,9 +252,9 @@ public class CarController {
 
     private void clearAllFields() {
         TextField[] fields = {
-                modelTextField, registrationTextField, carWeightTextField, speedTextField,
+                modelTextField, registrationTextField, carWeightTextField, speedTextField, maxSpeedTextField,
                 gearboxNameTextField, gearboxPriceTextField, gearboxWeightTextField, gearTextField,
-                engineNameTextField, enginePriceTextField, engineWeightTextField, rpmTextField,
+                engineNameTextField, enginePriceTextField, engineWeightTextField, rpmTextField, maxRpmTextField,
                 clutchNameTextField, clutchPriceTextField, clutchWeightTextField, clutchStateTextField
         };
         for (TextField f : fields) {
